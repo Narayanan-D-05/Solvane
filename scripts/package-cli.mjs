@@ -55,7 +55,7 @@ writeFileSync(
     {
       name: NAME,
       version: VERSION,
-      description: "Floor: fixed-payout SOL price markets, from the terminal and over MCP",
+      description: "Solvane: fixed-payout SOL price markets, from the terminal and over MCP",
       license: "MIT",
       type: "module",
       engines: { node: ">=22" },
@@ -73,7 +73,7 @@ writeFileSync(
   `${OUT}/README.md`,
   `# floor-sol
 
-Terminal client and MCP server for Floor, fixed-payout SOL price markets on Solana.
+Terminal client and MCP server for Solvane, fixed-payout SOL price markets on Solana.
 Unaudited software. Not insurance.
 
 **Early preview:** the on-chain program is not yet deployed to devnet or mainnet, so today

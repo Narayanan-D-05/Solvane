@@ -23,7 +23,7 @@ export function Payoff({
       <p className={`mb-2 font-display text-xl font-bold tabular-nums ${wins ? "" : "text-muted-foreground"}`}>
         {wins ? money(payout) : "$0.00"}
       </p>
-      <div className={`border-t-[6px] border-brand transition-[height] ${wins ? "h-20 bg-brand/15" : "h-1.5"}`} />
+      <div className={`border-t-[6px] border-brand ${wins ? "h-20 bg-brand/15" : "h-1.5"}`} />
       <p className="border-t border-border pt-2 text-xs text-muted-foreground">{range}</p>
     </div>
   );

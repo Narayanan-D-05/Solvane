@@ -1,4 +1,4 @@
-/** Accounts, PDAs and instructions for the Floor program. Browser and Node safe. */
+/** Accounts, PDAs and instructions for the Solvane program. Browser and Node safe. */
 import { sha256 } from "@noble/hashes/sha256";
 import {
   AccountMeta,

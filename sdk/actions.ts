@@ -1,5 +1,5 @@
 /**
- * What a person or an agent can do with Floor, returning plain data. Amounts are
+ * What a person or an agent can do with Solvane, returning plain data. Amounts are
  * decimal USDC. "yes" pays if SOL ends below the strike, "no" if at or above.
  */
 import { Connection, Keypair, PublicKey } from "@solana/web3.js";

@@ -4,7 +4,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../../lib/utils.ts";
 
 export function Card({ className, ...props }: ComponentProps<"section">) {
-  return <section className={cn("rounded-2xl border border-border bg-card", className)} {...props} />;
+  return <section className={cn("panel", className)} {...props} />;
 }
 
 export function CardTitle({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
@@ -47,7 +47,7 @@ export function Input({ className, ...props }: ComponentProps<"input">) {
   return (
     <input
       className={cn(
-        "h-12 w-full min-w-0 rounded-lg border border-border bg-background px-3 font-semibold tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "h-12 w-full min-w-0 rounded-xl border border-border bg-background/70 px-3 font-bold",
         className,
       )}
       {...props}
@@ -66,7 +66,7 @@ export function TabsTrigger({ className, ...props }: ComponentProps<typeof T.Tri
   return (
     <T.Trigger
       className={cn(
-        "cursor-pointer whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold text-muted-foreground outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm",
+        "cursor-pointer whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-bold text-muted-foreground transition-colors data-[state=active]:bg-background data-[state=active]:text-foreground",
         className,
       )}
       {...props}

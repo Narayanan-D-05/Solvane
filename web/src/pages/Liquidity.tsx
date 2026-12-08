@@ -19,7 +19,10 @@ function Bar({ value, max, label }: { value: number; max: number; label: string 
       aria-valuenow={value}
       className="h-3 overflow-hidden rounded-full bg-muted"
     >
-      <div className="h-full rounded-full bg-brand transition-[width] duration-500" style={{ width: `${share * 100}%` }} />
+      <div
+        className="sunrise h-full origin-left transition-transform duration-500"
+        style={{ transform: `scaleX(${share})` }}
+      />
     </div>
   );
 }

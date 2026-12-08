@@ -1,4 +1,4 @@
-# Floor — Product Requirements Document
+# Solvane — Product Requirements Document
 
 **Version:** 0.2 (hackathon scope, one-week plan) · **Date:** 2026-11-28
 **Target:** Solana Foundation *Perps and Prediction Markets* hackathon — main track ($100K: $50K / $30K / $20K) + "Best use of the pm-AMM" bounty by PREDICT ($1K, via Spark)
@@ -7,9 +7,9 @@
 
 ## 1. Summary
 
-Floor lets someone paid in SOL lock in a fixed downside payout for a specific date: "If SOL ends below $X on Friday at 18:00 UTC, I receive $Y." It is built on pm-AMM terminal-value markets resolved by Pyth. A capped, loss-budgeted LP vault underwrites the covers and earns fees.
+Solvane lets someone paid in SOL lock in a fixed downside payout for a specific date: "If SOL ends below $X on Friday at 18:00 UTC, I receive $Y." It is built on pm-AMM terminal-value markets resolved by Pyth. A capped, loss-budgeted LP vault underwrites the covers and earns fees.
 
-**One-line test:** *What does it make impossible for the system to do wrong?* Floor makes it impossible to be liquidated, to have the payout changed after purchase, to have an admin decide the outcome, or to have underwriters lose beyond their program-enforced budget.
+**One-line test:** *What does it make impossible for the system to do wrong?* Solvane makes it impossible to be liquidated, to have the payout changed after purchase, to have an admin decide the outcome, or to have underwriters lose beyond their program-enforced budget.
 
 ## 2. Problem
 

@@ -1,5 +1,5 @@
 /**
- * Floor as an MCP server, so Claude Code (or any MCP client) can use it.
+ * Solvane as an MCP server, so Claude Code (or any MCP client) can use it.
  *
  * Read-only unless FLOOR_ALLOW_TRADING=1. Each purchase is then limited to
  * FLOOR_MAX_PREMIUM_USDC (default 5). Keys never leave this process.
@@ -39,7 +39,7 @@ async function respond(work: (ctx: Context) => Promise<unknown>) {
     const err = e as Error & { logs?: string[] };
     const program = err.logs?.join("\n").match(/Error Message: ([^\n]+)/)?.[1];
     const message = /fetch failed|ECONNREFUSED/.test(err.message)
-      ? `cannot reach the Solana RPC at ${process.env.RPC_URL}. For the local demo, run \`npm run demo\` in the Floor folder.`
+      ? `cannot reach the Solana RPC at ${process.env.RPC_URL}. For the local demo, run \`npm run demo\` in the Solvane folder.`
       : (program ?? err.message);
     return { isError: true, content: [{ type: "text" as const, text: message }] };
   }
@@ -57,7 +57,7 @@ const server = new McpServer(
   { name: "floor", version: "0.1.0" },
   {
     instructions:
-      "Floor sells fixed-payout markets on where SOL ends at a set time. Yes pays if SOL ends below the strike. Quote before buying, show the user the premium (their maximum loss) and payout, and buy only after they approve that specific trade.",
+      "Solvane sells fixed-payout markets on where SOL ends at a set time. Yes pays if SOL ends below the strike. Quote before buying, show the user the premium (their maximum loss) and payout, and buy only after they approve that specific trade.",
   },
 );
 

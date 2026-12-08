@@ -1,4 +1,4 @@
-/** Floor command line: quote, buy, positions, claim, underwrite, administer. */
+/** Solvane command line: quote, buy, positions, claim, underwrite, administer. */
 import { parseArgs } from "node:util";
 import { PublicKey } from "@solana/web3.js";
 import * as floor from "../sdk/program.ts";

@@ -1,11 +1,11 @@
 import { useWallet } from "@solana/wallet-adapter-react";
-import { TriangleAlert } from "lucide-react";
+import { ArrowRight, TriangleAlert } from "lucide-react";
 import { useState } from "react";
 import { premiumForPayout, price, quotePremium, swapIn, type Side } from "../../../sdk/math.ts";
 import * as floor from "../../../sdk/program.ts";
 import { money, useSend, type Snapshot } from "../chain.ts";
 import { isTradable, modelChance, outcomeLabel } from "../lib/market.ts";
-import { cents, cn, dollars, percent } from "../lib/utils.ts";
+import { cents, dollars, percent } from "../lib/utils.ts";
 import { Payoff } from "./charts/Payoff.tsx";
 import { TermsCheck, useTerms } from "./Terms.tsx";
 import { Button } from "./ui/button.tsx";
@@ -47,12 +47,15 @@ export function TradeTicket({
   now,
   refresh,
   initialSide,
+  onSideChange,
 }: {
   market: floor.Market;
   data: Snapshot;
   now: number;
   refresh: () => void;
   initialSide: Side;
+  /** Lets the chart shade the winning side. */
+  onSideChange?: (side: Side) => void;
 }) {
   const { publicKey } = useWallet();
   const { accepted, region } = useTerms();
@@ -107,7 +110,8 @@ export function TradeTicket({
         : null;
 
   return (
-    <Card className="p-5">
+    <Card className="p-4">
+      <h2 className="mb-3 font-display text-base font-semibold">Where will SOL end?</h2>
       <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Outcome">
         {(["below", "atOrAbove"] as const).map((s) => {
           const isYes = s === "below";
@@ -117,21 +121,25 @@ export function TradeTicket({
               key={s}
               role="radio"
               aria-checked={active}
-              size="lg"
               variant={active ? (isYes ? "yesSolid" : "noSolid") : isYes ? "yes" : "no"}
-              onClick={() => setSide(s)}
+              className="h-auto flex-col gap-0 py-2.5"
+              onClick={() => {
+                setSide(s);
+                onSideChange?.(s);
+              }}
             >
-              {isYes ? "Yes" : "No"} <span className="tabular-nums">{cents(isYes ? p : 1 - p)}</span>
+              <span className="text-base">
+                {isYes ? "Yes" : "No"} {cents(isYes ? p : 1 - p)}
+              </span>
+              <span className="text-xs font-semibold">
+                {isYes ? "ends below" : "at or above"} {dollars(m.strike)}
+              </span>
             </Button>
           );
         })}
       </div>
-      <p className="mt-2 text-xs text-muted-foreground">
-        {yes ? "Pays if SOL ends below " : "Pays if SOL ends at or above "}
-        {dollars(m.strike)}.
-      </p>
 
-      <div className="mt-5 flex items-center justify-between gap-2">
+      <div className="mt-4 flex items-center justify-between gap-2">
         <label htmlFor="amount" className="text-sm font-semibold">
           {mode === "spend" ? "Amount to spend" : "Payout you want"}
         </label>
@@ -177,24 +185,43 @@ export function TradeTicket({
 
       {q && (
         <>
-          <dl className="mt-5 space-y-2 border-t border-border pt-4 text-sm">
-            {(
-              [
-                ["You pay, and the most you can lose", money(q.premium)],
-                ["Payout if you are right", money(q.payout)],
-                ["Average price per $1", cents(average!)],
-                ["Chance of Yes after your trade", `${percent(p)} to ${percent(q.after)}`],
-              ] as const
-            ).map(([label, value]) => (
-              <div key={label} className="flex justify-between gap-3">
-                <dt className="text-muted-foreground">{label}</dt>
-                <dd className="font-bold tabular-nums">{value}</dd>
+          <div className="mt-4 rounded-2xl bg-gradient-to-br from-brand/16 to-brand-2/10 p-3 ring-1 ring-inset ring-brand/25">
+            <div className="flex items-end justify-between gap-3">
+              <div>
+                <p className="text-xs text-muted-foreground">You pay</p>
+                <p className="font-display text-2xl font-semibold">{money(q.premium)}</p>
               </div>
-            ))}
-          </dl>
-          <div className="mt-4">
-            <Payoff side={side} strike={m.strike} premium={q.premium} payout={q.payout} />
+              <ArrowRight aria-hidden className="mb-2 size-5 text-brand" />
+              <div className="text-right">
+                <p className="text-xs text-muted-foreground">You get</p>
+                <p className="font-display text-2xl font-semibold text-brand">{money(q.payout)}</p>
+              </div>
+            </div>
+            <p className="mt-2 text-xs">
+              If SOL ends {yes ? "below" : "at or above"} {dollars(m.strike)}. Otherwise you get
+              nothing, and {money(q.premium)} is the most you can lose.
+            </p>
           </div>
+          <details className="mt-3 text-sm">
+            <summary className="cursor-pointer py-1 text-xs font-bold text-muted-foreground">
+              Price details and payoff
+            </summary>
+            <dl className="my-2 space-y-1.5">
+              {(
+                [
+                  ["Average price per $1", cents(average!)],
+                  ["Profit if you are right", money(q.payout - q.premium)],
+                  ["Chance of Yes after your trade", `${percent(p)} to ${percent(q.after)}`],
+                ] as const
+              ).map(([label, value]) => (
+                <div key={label} className="flex justify-between gap-3">
+                  <dt className="text-muted-foreground">{label}</dt>
+                  <dd className="font-bold">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <Payoff side={side} strike={m.strike} premium={q.premium} payout={q.payout} />
+          </details>
           {fair !== null && average! > fair + RICH && (
             <p className="mt-4 flex gap-2 rounded-lg bg-bad/10 p-3 text-xs">
               <TriangleAlert className="size-4 shrink-0 text-bad" />
@@ -241,7 +268,7 @@ export function TradeTicket({
             )}
           </p>
         )}
-        <p className={cn("text-xs text-muted-foreground")}>
+        <p className="text-xs text-muted-foreground">
           The payout is fixed when you buy and cannot be sold back. It is not a guaranteed price for
           your SOL. The purchase cancels if you would get over {SLIPPAGE * 100}% less than shown.
         </p>

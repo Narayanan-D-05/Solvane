@@ -1,8 +1,8 @@
-# Floor
+# Solvane
 
 **If SOL ends below $X at 18:00 UTC on your date, you receive $Y in USDC.**
 
-Floor sells fixed-payout downside cover on SOL, priced by a dynamic
+Solvane sells fixed-payout downside cover on SOL, priced by a dynamic
 [pm-AMM](https://www.paradigm.xyz/2024/11/pm-amm) and resolved by Pyth. You pay a premium
 up front, and that is the most you can lose. Underwriters supply the pools through a vault
 whose loss per epoch is capped by the program.
@@ -11,6 +11,10 @@ Status: **unaudited hackathon software, not yet deployed to devnet or mainnet.**
 fixed-payout market, not insurance, and not a price guarantee.
 
 Program ID: `4M8pxdvdBuCFUhig7vmLSC28Nf4PHXuxoUWR9WtvhKBU`
+
+The project was previously called Floor. Commands, code names and environment variables still
+use `floor` (`floor` CLI, `floor_*` MCP tools, `FLOOR_*` variables, the published `floor-sol`
+package and the on-chain program).
 
 ## What the program makes impossible
 
@@ -127,7 +131,7 @@ floor positions --demo
 ### Claude Code (MCP)
 
 [.mcp.json](.mcp.json) registers the server for this folder: start `claude` here, approve
-`floor`, and ask for example "show the Floor markets and quote a $10 Yes on the middle one".
+`floor`, and ask for example "show the Solvane markets and quote a $10 Yes on the middle one".
 To use it from any project:
 
 ```sh
@@ -195,7 +199,7 @@ The pricing math (`programs/floor/src/amm`) is vendored from
 [Mattdgn/pm-amm](https://github.com/Mattdgn/pm-amm) at `3faa955` (MIT), with its 32 unit tests.
 The instructions are new.
 
-| | Upstream | Floor |
+| | Upstream | Solvane |
 |---|---|---|
 | Fee | none | configurable, to underwriters |
 | Resolution | market authority picks the winner | permissionless, Pyth only, with void path |

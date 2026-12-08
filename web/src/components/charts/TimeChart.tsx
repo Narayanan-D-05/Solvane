@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { clock } from "../../lib/utils.ts";
 
 export interface Sample {
@@ -16,6 +16,8 @@ interface Props {
   domain?: [number, number];
   /** Horizontal reference, such as a strike price. */
   reference?: { v: number; label: string };
+  /** Shade the side of the reference line where the chosen outcome wins. */
+  zone?: { side: "below" | "above"; color: string; label: string };
   /** Hold each value until the next change instead of interpolating. */
   step?: boolean;
   height?: number;
@@ -43,10 +45,12 @@ export function TimeChart({
   color = "var(--yes)",
   domain,
   reference,
+  zone,
   step,
   height = 260,
 }: Props) {
   const [ref, width] = useWidth();
+  const gradient = useId();
   const [hover, setHover] = useState<number | null>(null);
 
   const values = data.map((d) => d.v).concat(reference ? [reference.v] : []);
@@ -129,8 +133,34 @@ export function TimeChart({
                 {clock(t0 + f * (t1 - t0), short)}
               </text>
             ))}
-            <path d={area} style={{ fill: color }} opacity={0.1} />
-            <path d={line} fill="none" style={{ stroke: color }} strokeWidth={2} strokeLinejoin="round" />
+            <defs>
+              <linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" style={{ stopColor: color }} stopOpacity={0.32} />
+                <stop offset="1" style={{ stopColor: color }} stopOpacity={0} />
+              </linearGradient>
+            </defs>
+            {zone && reference && (
+              <g>
+                <rect
+                  x={PAD.left}
+                  width={w}
+                  y={zone.side === "above" ? PAD.top : y(reference.v)}
+                  height={Math.max(zone.side === "above" ? y(reference.v) - PAD.top : PAD.top + h - y(reference.v), 0)}
+                  style={{ fill: zone.color }}
+                  opacity={0.13}
+                />
+                <text
+                  x={PAD.left + w - 6}
+                  y={zone.side === "above" ? PAD.top + 14 : PAD.top + h - 7}
+                  textAnchor="end"
+                  className="fill-foreground text-[11px] font-bold"
+                >
+                  {zone.label}
+                </text>
+              </g>
+            )}
+            <path d={area} fill={`url(#${gradient})`} />
+            <path d={line} fill="none" style={{ stroke: color }} strokeWidth={2.25} strokeLinejoin="round" />
             {reference && (
               <g>
                 <line x1={PAD.left} x2={PAD.left + w} y1={y(reference.v)} y2={y(reference.v)} stroke="var(--brand)" strokeWidth={2} strokeDasharray="6 5" />

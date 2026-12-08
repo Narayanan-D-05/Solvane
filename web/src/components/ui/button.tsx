@@ -4,22 +4,22 @@ import type { ComponentProps } from "react";
 import { cn } from "../../lib/utils.ts";
 
 const buttonVariants = cva(
-  "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg font-semibold outline-none transition-[background-color,filter,transform] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45 [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl font-bold transition-[filter,transform,background-color,box-shadow] duration-150 hover:brightness-110 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-brand text-brand-foreground hover:brightness-105",
-        outline: "border border-border bg-card hover:bg-muted",
+        default: "sunrise shadow-[0_10px_28px_-12px_var(--brand-2)]",
+        outline: "border border-border bg-muted/50",
         ghost: "hover:bg-muted",
-        yes: "bg-yes/12 text-yes-ink hover:bg-yes/25",
-        no: "bg-no/12 text-no-ink hover:bg-no/25",
-        yesSolid: "bg-yes-solid text-white hover:brightness-110",
-        noSolid: "bg-no-solid text-white hover:brightness-110",
+        yes: "bg-yes/14 text-yes-ink ring-1 ring-inset ring-yes/25",
+        no: "bg-no/14 text-no-ink ring-1 ring-inset ring-no/25",
+        yesSolid: "bg-yes-solid text-on-solid shadow-[0_10px_28px_-12px_var(--yes)]",
+        noSolid: "bg-no-solid text-on-solid shadow-[0_10px_28px_-12px_var(--no)]",
       },
       size: {
         default: "h-10 px-4 text-sm",
-        sm: "h-8 px-3 text-xs",
-        lg: "h-12 px-5 text-base",
+        sm: "h-9 px-3 text-xs",
+        lg: "h-13 px-5 text-base",
         icon: "size-10",
       },
     },

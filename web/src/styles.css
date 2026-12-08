@@ -1,9 +1,12 @@
 @import "tailwindcss";
 
-/* Concrete and ink surfaces, one painted floor line, blue for Yes and orange for No. */
+/*
+ * Solvane: a sunrise over a deep indigo night. Amber-to-coral is the sun and the
+ * primary action; cyan is Yes, rose is No.
+ */
 @theme inline {
-  --font-sans: "Public Sans", system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-display: "Sora", system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -13,56 +16,88 @@
   --color-grid: var(--grid);
   --color-ring: var(--ring);
   --color-brand: var(--brand);
-  --color-brand-foreground: #17263c;
+  --color-brand-2: var(--brand-2);
+  --color-brand-foreground: var(--brand-ink);
   --color-yes: var(--yes);
   --color-yes-ink: var(--yes-ink);
-  --color-yes-solid: #1f63b5;
+  --color-yes-solid: var(--yes-solid);
   --color-no: var(--no);
   --color-no-ink: var(--no-ink);
-  --color-no-solid: #b8471d;
+  --color-no-solid: var(--no-solid);
+  --color-on-solid: var(--on-solid);
   --color-good: var(--good);
   --color-bad: var(--bad);
 }
 
 :root {
-  color-scheme: light;
-  --background: #eef1f4;
-  --foreground: #14213a;
-  --card: #ffffff;
-  --muted: #e6eaef;
-  --muted-foreground: #52627a;
-  --border: #d5dce4;
-  --grid: #e8ecf1;
-  --ring: #2a78d6;
-  --brand: #f4b400;
-  --yes: #2a78d6;
-  --yes-ink: #1a5aa8;
-  --no: #eb6834;
-  --no-ink: #a63f17;
-  --good: #0b6b4f;
-  --bad: #9c2f16;
-}
-:root[data-theme="dark"] {
   color-scheme: dark;
-  --background: #0e1624;
-  --foreground: #e9eef5;
-  --card: #162134;
-  --muted: #202e46;
-  --muted-foreground: #9fb0c8;
-  --border: #2a3a55;
-  --grid: #223149;
-  --ring: #6aa9f0;
-  --yes: #3987e5;
-  --yes-ink: #8cc0ff;
-  --no: #d95926;
-  --no-ink: #ffa582;
-  --good: #6fd3ad;
-  --bad: #ff9c83;
+  --background: #0b0918;
+  --glow-sun: rgb(255 138 90 / 0.2);
+  --glow-dusk: rgb(130 88 255 / 0.16);
+  --foreground: #f7f3ff;
+  --card: #151129;
+  --muted: #221c40;
+  --muted-foreground: #ada5c9;
+  --border: rgb(214 200 255 / 0.11);
+  --grid: rgb(214 200 255 / 0.07);
+  --ring: #ffc36b;
+  --brand: #ffb454;
+  --brand-2: #ff6f61;
+  --brand-ink: #24120a;
+  --yes: #22c3e6;
+  --yes-ink: #7fe3fb;
+  --yes-solid: #35d0f0;
+  --no: #f4609a;
+  --no-ink: #ffa3c6;
+  --no-solid: #ff79ac;
+  --on-solid: #140a1c;
+  --good: #5fe0ad;
+  --bad: #ff9a8b;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+  body {
+    min-height: 100dvh;
+    background:
+      radial-gradient(70rem 36rem at 50% -14rem, var(--glow-sun), transparent 62%),
+      radial-gradient(52rem 40rem at 105% 20%, var(--glow-dusk), transparent 60%),
+      var(--background);
+    background-attachment: fixed;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* A raised panel lit from above. */
+@utility panel {
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.035), transparent 7rem), var(--card);
+  box-shadow: 0 18px 40px -28px rgb(0 0 0 / 0.9);
+}
+
+@utility sunrise {
+  background-image: linear-gradient(100deg, var(--brand), var(--brand-2));
+  color: var(--brand-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
 }

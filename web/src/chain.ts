@@ -91,6 +91,9 @@ export function useChain() {
 function explain(e: unknown): string {
   const err = e as Error & { logs?: string[] };
   const text = [err.message, ...(err.logs ?? [])].join("\n");
+  if (text.includes("SlippageExceeded")) {
+    return "The price moved before your order went through. Check the new quote and try again";
+  }
   const program = text.match(/Error Message: ([^\n]+?)\.?$/m);
   if (program) return program[1];
   if (/User rejected/i.test(text)) return "You declined the transaction in your wallet";
@@ -136,6 +139,8 @@ export function useSend(onDone: () => void) {
         return true;
       } catch (e) {
         toast.error(explain(e), { id });
+        // Show current prices straight away, in case the market moved.
+        onDone();
         return false;
       } finally {
         setBusy(false);

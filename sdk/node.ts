@@ -41,7 +41,7 @@ function useDemo() {
     text = readFileSync(new URL(".env.demo", ROOT), "utf8");
   } catch {
     throw new Error(
-      "no demo chain found: run `npm run demo` in the Floor folder, and if these tools were " +
+      "no demo chain found: run `npm run demo` in the Solvane folder, and if these tools were " +
         "installed elsewhere set FLOOR_HOME to that folder",
     );
   }
