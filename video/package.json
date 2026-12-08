@@ -1,0 +1,17 @@
+{
+  "name": "solvane-videos",
+  "private": true,
+  "type": "module",
+  "description": "Builds the pitch and technical videos. Outputs go to video/out (git-ignored).",
+  "scripts": {
+    "diagrams": "node render-diagrams.mjs",
+    "voice": "node voice.mjs",
+    "slides": "node slides.mjs",
+    "record": "node record-demo.mjs",
+    "assemble": "node assemble.mjs"
+  },
+  "dependencies": {
+    "mermaid": "11.12.2",
+    "playwright": "1.57.0"
+  }
+}

@@ -10,3 +10,5 @@ keys/
 data/
 .playwright-mcp/
 web/public/stats.json
+video/out/
+video/cache/

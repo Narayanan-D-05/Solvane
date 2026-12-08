@@ -1,0 +1,18 @@
+sequenceDiagram
+  autonumber
+  actor LP as Liquidity provider
+  actor User as Trader
+  participant App as Web app or CLI
+  participant Prog as Solvane program
+  participant Keeper
+  participant Pyth as Pyth
+
+  LP->>Prog: deposit USDC into the vault
+  Keeper->>Prog: create_market(strike, expiry, allocation)
+  Prog->>Pyth: read current SOL price
+  Prog->>Prog: check loss budget, price the pool
+  User->>App: pick a price line, Yes or No, an amount
+  App->>App: quote: you pay X, you get Y if right
+  App->>Prog: buy(side, premium, minimum payout)
+  Prog->>Prog: pm-AMM swap, solvency check
+  Prog-->>User: fixed payout recorded

@@ -16,6 +16,98 @@ The project was previously called Floor. Commands, code names and environment va
 use `floor` (`floor` CLI, `floor_*` MCP tools, `FLOOR_*` variables, the published `floor-sol`
 package and the on-chain program).
 
+## Architecture
+
+Every client goes through the same TypeScript SDK, which builds the program's instructions and
+mirrors its pricing for quotes. The program holds all funds and enforces every rule; the keeper
+and indexer are conveniences that anyone could replace.
+
+```mermaid
+flowchart LR
+  subgraph People["People and agents"]
+    Trader["Trader or hedger"]
+    LP["Liquidity provider"]
+    Agent["Claude Code or other MCP agent"]
+  end
+
+  subgraph Clients["Clients (TypeScript)"]
+    Web["Web app: React, Tailwind, Motion"]
+    CLI["floor CLI"]
+    MCP["floor MCP server"]
+  end
+
+  SDK["SDK: accounts, instructions, pm-AMM quote math"]
+
+  subgraph Offchain["Off-chain services"]
+    Keeper["Keeper: open ladders, resolve, settle, auto-claim"]
+    Indexer["Indexer: stats, bot and team volume split"]
+  end
+
+  subgraph Chain["Solana"]
+    Program["Solvane program (Anchor)"]
+    Vault[("Vault: USDC, shares, loss budget")]
+    Markets[("Markets: pm-AMM pool per price line")]
+    Positions[("Positions: fixed payouts")]
+    PythAcct[("Pyth price account: SOL/USD")]
+  end
+
+  Hermes["Pyth Hermes: historical price updates"]
+  Coinbase["Coinbase candles: chart and volatility only"]
+
+  Trader --> Web
+  LP --> Web
+  Agent --> MCP
+  Web --> SDK
+  CLI --> SDK
+  MCP --> SDK
+  Keeper --> SDK
+  Indexer --> SDK
+  SDK -- "RPC: read accounts, send transactions" --> Program
+  Program --> Vault
+  Program --> Markets
+  Program --> Positions
+  Program -- "reads price at open and expiry" --> PythAcct
+  Keeper -- "fetch update at expiry" --> Hermes
+  Web -. "reference chart" .-> Coinbase
+  Keeper -. "volatility estimate" .-> Coinbase
+```
+
+## A market from start to finish
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor LP as Liquidity provider
+  actor User as Trader
+  participant App as Web app or CLI
+  participant Prog as Solvane program
+  participant Keeper
+  participant Pyth as Pyth
+
+  LP->>Prog: deposit USDC into the vault (between epochs)
+  Keeper->>Prog: create_market(strike, expiry, allocation)
+  Prog->>Pyth: read current SOL price
+  Prog->>Prog: check loss budget, price the pool from spot and volatility
+  User->>App: pick a price line, Yes or No, and an amount
+  App->>App: quote: you pay X, you get Y if right
+  App->>Prog: buy(side, premium, minimum payout)
+  Prog->>Prog: swap on the pm-AMM, check solvency, record fixed payout
+  Prog-->>User: position saved, premium is the most you can lose
+  Note over Prog: Trading stops shortly before expiry
+  Keeper->>Pyth: fetch the first price update at or after expiry
+  Keeper->>Prog: resolve(price update)
+  alt price on time and precise
+    Prog->>Prog: outcome is Yes (below) or No (at or above)
+  else late or too uncertain
+    Prog->>Prog: void, everyone is refunded
+  end
+  Keeper->>Prog: settle_market: underwriter share returns to the vault
+  User->>Prog: claim: fixed payout or refund in USDC
+  LP->>Prog: withdraw shares (between epochs)
+```
+
+The diagram sources are in [docs/diagrams](docs/diagrams), and the videos render the same files.
+
 ## What the program makes impossible
 
 | Guarantee | How it is enforced | Test (`programs/floor/tests/`) |
