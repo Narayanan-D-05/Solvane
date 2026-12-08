@@ -89,8 +89,15 @@ for (const [i, s] of script.scenes.entries()) {
     throw new Error(`${s.id}: ${got}/${frames} frames, ${gotSamples}/${samples} samples`);
   }
 
-  const shown = s.caption ?? s.say;
-  srt.push({ from: t + LEAD, to: t + LEAD + spoken, text: shown });
+  // One caption per sentence, timed by its share of the line's characters.
+  const sentences = (s.caption ?? s.say).match(/[^.!?]+[.!?]+["']?|\S[^.!?]*$/g).map((x) => x.trim());
+  const chars = sentences.reduce((n, x) => n + x.length, 0);
+  let at = t + LEAD;
+  for (const text of sentences) {
+    const span = (spoken * text.length) / chars;
+    srt.push({ from: at, to: at + span, text });
+    at += span;
+  }
   parts.push({ v, a });
   t += secs;
   console.log(`${s.id.padEnd(16)} ${secs.toFixed(2).padStart(6)} s`);

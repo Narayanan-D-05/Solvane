@@ -27,6 +27,7 @@ output). Then:
 node slides.mjs
 node assemble.mjs pitch                 # -> out/pitch.mp4 and out/pitch.srt
 node assemble.mjs technical
+node check-sync.mjs                     # independent check: speech vs scene starts
 ```
 
 To change what is said, edit `scripts/pitch.mjs` or `scripts/technical.mjs` and re-run

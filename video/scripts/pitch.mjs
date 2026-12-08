@@ -45,6 +45,11 @@ export default {
       say: "When the market settles, the result shows up in the portfolio, and the payout is claimed with one more click.",
     },
     {
+      id: "p-sequence",
+      visual: { diagram: "sequence-a" },
+      say: "Under the hood, it is one short sequence. The keeper opens a market from the live pith price, the app quotes it, and a single buy instruction records your fixed payout on chain.",
+    },
+    {
       id: "p-how",
       visual: { diagram: "architecture" },
       say: "Behind each price line is a pool built on Paradigm's pm A M M design, opened at the price implied by pith, and funded by a vault of liquidity providers. The program caps how much that vault can put at risk in each round.",

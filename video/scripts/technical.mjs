@@ -8,6 +8,16 @@ export default {
       say: "This is a technical tour of Solvane: fixed-payout markets on where SOL ends, built on Solana.",
     },
     {
+      id: "t-problem",
+      visual: { slide: "problem" },
+      say: "The problem: people paid in SOL often owe dollars a few days later, and a price drop in between can cost them a real share of the payment.",
+    },
+    {
+      id: "t-existing",
+      visual: { slide: "existing" },
+      say: "Selling early gives up the upside, a leveraged short can be liquidated, and short-dated options are complex or missing. Solvane offers one fixed payout for one date.",
+    },
+    {
       id: "t-model",
       visual: { slide: "tech-model" },
       say: "Each market asks one question: will SOL be below a strike at a set time? Yes pays one dollar per unit if it is. No pays if it is not. The buyer pays a premium up front, and that premium is the most they can lose.",
@@ -65,7 +75,7 @@ export default {
     {
       id: "t-agents",
       visual: { slide: "tech-agents" },
-      say: "The same actions are available from the terminal and to AI agents. The floor command and the M C P server list markets, quote, and check positions. Buying is off by default, and when an agent is allowed to trade, each purchase has a spending limit.",
+      say: "The same actions are available from the terminal and to AI agents. The command line tool, still named floor, and the M C P server list markets, quote, and check positions. Buying is off by default, and when an agent is allowed to trade, each purchase has a spending limit.",
     },
     {
       id: "t-limits",

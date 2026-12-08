@@ -106,7 +106,7 @@ sequenceDiagram
   LP->>Prog: withdraw shares (between epochs)
 ```
 
-The diagram sources are in [docs/diagrams](docs/diagrams), and the videos render the same files.
+The diagram sources are in [docs/diagrams](docs/diagrams). The videos use the same architecture diagram, and split the sequence into two parts so it stays readable.
 
 ## What the program makes impossible
 
