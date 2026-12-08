@@ -12,3 +12,9 @@ data/
 web/public/stats.json
 video/out/
 video/cache/
+
+# Local-only: video pipeline and recordings, demo artefacts
+video/
+.env.demo
+*.mp4
+*.webm
