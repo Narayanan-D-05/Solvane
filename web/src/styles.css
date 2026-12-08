@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* Concrete and ink surfaces, one painted floor line, blue for Yes and orange for No. */
+@theme inline {
+  --font-sans: "Public Sans", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-grid: var(--grid);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-foreground: #17263c;
+  --color-yes: var(--yes);
+  --color-yes-ink: var(--yes-ink);
+  --color-yes-solid: #1f63b5;
+  --color-no: var(--no);
+  --color-no-ink: var(--no-ink);
+  --color-no-solid: #b8471d;
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+}
+
+:root {
+  color-scheme: light;
+  --background: #eef1f4;
+  --foreground: #14213a;
+  --card: #ffffff;
+  --muted: #e6eaef;
+  --muted-foreground: #52627a;
+  --border: #d5dce4;
+  --grid: #e8ecf1;
+  --ring: #2a78d6;
+  --brand: #f4b400;
+  --yes: #2a78d6;
+  --yes-ink: #1a5aa8;
+  --no: #eb6834;
+  --no-ink: #a63f17;
+  --good: #0b6b4f;
+  --bad: #9c2f16;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0e1624;
+  --foreground: #e9eef5;
+  --card: #162134;
+  --muted: #202e46;
+  --muted-foreground: #9fb0c8;
+  --border: #2a3a55;
+  --grid: #223149;
+  --ring: #6aa9f0;
+  --yes: #3987e5;
+  --yes-ink: #8cc0ff;
+  --no: #d95926;
+  --no-ink: #ffa582;
+  --good: #6fd3ad;
+  --bad: #ff9c83;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}

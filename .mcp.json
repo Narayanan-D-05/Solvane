@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "21st": {
+      "command": "node",
+      "args": ["scripts/mcp-21st.mjs"]
+    },
+    "floor": {
+      "command": "node",
+      "args": ["bin/floor-mcp.mjs"],
+      "env": {
+        "FLOOR_DEMO": "1",
+        "FLOOR_ALLOW_TRADING": "0",
+        "FLOOR_MAX_PREMIUM_USDC": "5"
+      }
+    }
+  }
+}

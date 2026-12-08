@@ -1,0 +1,50 @@
+{
+  "name": "floor",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "floor": "bin/floor.mjs",
+    "floor-mcp": "bin/floor-mcp.mjs"
+  },
+  "workspaces": [
+    "web"
+  ],
+  "scripts": {
+    "build:program": "wsl -e bash scripts/wsl.sh bash scripts/build.sh",
+    "test:program": "wsl -e bash scripts/wsl.sh cargo test -p floor --release",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "e2e": "wsl -e bash scripts/wsl.sh bash scripts/e2e.sh",
+    "floor": "node bin/floor.mjs",
+    "mcp": "node bin/floor-mcp.mjs",
+    "test:mcp": "tsx scripts/mcp-test.ts",
+    "package": "node scripts/package-cli.mjs",
+    "keeper": "tsx keeper/index.ts",
+    "backtest": "tsx backtest/index.ts",
+    "index": "tsx indexer/index.ts",
+    "web": "npm run dev -w web",
+    "test:sdk": "tsx --test sdk/*.test.ts",
+    "demo": "wsl -e bash scripts/wsl.sh bash scripts/e2e.sh demo",
+    "web:demo": "npm run dev -w web -- --mode demo --open"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@noble/hashes": "^1.8.0",
+    "@pythnetwork/pyth-solana-receiver": "^0.17.0",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0",
+    "bs58": "^6.0.0",
+    "buffer": "^6.0.3",
+    "tsx": "^4.23.15",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "jito-ts": {
+      "@solana/web3.js": "$@solana/web3.js"
+    }
+  }
+}

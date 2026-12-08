@@ -1,0 +1,12 @@
+target/
+node_modules/
+dist/
+.next/
+.env
+.env.*
+!.env.example
+*-keypair.json
+keys/
+data/
+.playwright-mcp/
+web/public/stats.json
