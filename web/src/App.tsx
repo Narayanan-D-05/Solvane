@@ -10,6 +10,7 @@ import { ConnectButton } from "./components/Wallet.tsx";
 import { useHistories } from "./lib/history.ts";
 import { cn } from "./lib/utils.ts";
 import { Activity } from "./pages/Activity.tsx";
+import { Landing } from "./pages/Landing.tsx";
 import { Liquidity } from "./pages/Liquidity.tsx";
 import { Markets } from "./pages/Markets.tsx";
 import { Portfolio } from "./pages/Portfolio.tsx";
@@ -22,7 +23,10 @@ const NAV = [
   { id: "activity", label: "Activity", icon: ActivityIcon },
 ] as const;
 
-const isTrade = (page: string) => !["portfolio", "liquidity", "activity", "risks"].includes(page);
+/** The front page lives at the bare address; the app starts at #markets. */
+const isLanding = (page: string) => page === "" || page === "home";
+const isTrade = (page: string) =>
+  !isLanding(page) && !["portfolio", "liquidity", "activity", "risks"].includes(page);
 
 function useRoute() {
   const read = () => location.hash.slice(1).split("/");
@@ -88,7 +92,7 @@ function useTermsState(): TermsState {
 
 function Logo() {
   return (
-    <a href="#markets" className="flex items-center gap-2 rounded-lg">
+    <a href="#" aria-label="Solvane home" className="flex items-center gap-2 rounded-lg">
       <svg viewBox="0 0 32 32" className="size-8" aria-hidden>
         <defs>
           <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
@@ -141,8 +145,10 @@ export function App() {
       </a>
     ));
 
+  const landing = isLanding(page);
   let body;
-  if (page === "risks") body = <Risks />;
+  if (landing) body = <Landing />;
+  else if (page === "risks") body = <Risks />;
   else if (page === "activity") body = <Activity data={data} histories={histories} />;
   else if (!data) {
     body = error ? (
@@ -185,16 +191,24 @@ export function App() {
         <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-xl">
           <div className="mx-auto flex h-16 max-w-[90rem] items-center gap-3 px-4">
             <Logo />
-            <nav aria-label="Main" className="isolate ml-4 hidden gap-1 md:flex">
-              {links(false)}
-            </nav>
+            {!landing && (
+              <nav aria-label="Main" className="isolate ml-4 hidden gap-1 md:flex">
+                {links(false)}
+              </nav>
+            )}
             <div className="ml-auto flex items-center gap-2">
               {CLUSTER !== "mainnet-beta" && (
                 <Badge className="hidden sm:inline-flex">
                   {CLUSTER === "localnet" ? "Local test chain" : `Test network: ${CLUSTER}`}
                 </Badge>
               )}
-              <ConnectButton />
+              {landing ? (
+                <Button asChild>
+                  <a href="#markets">Open the app</a>
+                </Button>
+              ) : (
+                <ConnectButton />
+              )}
             </div>
           </div>
         </header>
@@ -202,15 +216,19 @@ export function App() {
         <main
           id="main"
           tabIndex={-1}
-          className={cn("mx-auto min-h-[75vh] px-4 py-4 outline-none md:py-5", isTrade(page) ? "max-w-[90rem]" : "max-w-6xl")}
+          className={cn(
+            "mx-auto min-h-[75vh] outline-none",
+            landing ? "" : "px-4 py-4 md:py-5",
+            isTrade(page) ? "max-w-[90rem]" : landing ? "" : "max-w-6xl",
+          )}
         >
-          {import.meta.env.VITE_DEMO && (
+          {import.meta.env.VITE_DEMO && !landing && (
             <p className="mb-4 rounded-xl bg-brand/12 px-3 py-2 text-xs">
               Local demo. The chain, money and Pyth price are made up, and a bot is trading so the charts
               move.
             </p>
           )}
-          {error && data && (
+          {error && data && !landing && (
             <p role="alert" className="mb-4 rounded-xl bg-bad/10 p-3 text-sm">
               Showing the last known data. Could not refresh: {error}
             </p>
@@ -218,19 +236,26 @@ export function App() {
           {body}
         </main>
 
-        <footer className="border-t border-border px-4 pb-24 pt-6 text-center text-xs text-muted-foreground md:pb-8">
+        <footer
+          className={cn(
+            "border-t border-border px-4 pt-6 text-center text-xs text-muted-foreground md:pb-8",
+            landing ? "pb-8" : "pb-24",
+          )}
+        >
           Unaudited hackathon software. Not insurance, and not a price guarantee.{" "}
           <a href="#risks" className="font-bold text-foreground underline underline-offset-2">
             Read the risks
           </a>
         </footer>
 
-        <nav
-          aria-label="Main"
-          className="fixed inset-x-0 bottom-0 z-40 flex gap-1 border-t border-border bg-card p-1.5 md:hidden"
-        >
-          {links(true)}
-        </nav>
+        {!landing && (
+          <nav
+            aria-label="Main"
+            className="fixed inset-x-0 bottom-0 z-40 flex gap-1 border-t border-border bg-card p-1.5 md:hidden"
+          >
+            {links(true)}
+          </nav>
+        )}
         <Toaster theme="dark" position="bottom-right" mobileOffset={{ bottom: 84 }} richColors closeButton />
       </TermsContext.Provider>
     </MotionConfig>
