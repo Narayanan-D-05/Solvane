@@ -7,7 +7,9 @@ Solvane sells fixed-payout downside cover on SOL, priced by a dynamic
 up front, and that is the most you can lose. Underwriters supply the pools through a vault
 whose loss per epoch is capped by the program.
 
-Status: **unaudited hackathon software, not yet deployed to devnet or mainnet.** It is a
+Status: **unaudited hackathon software, deployed on devnet only** (vault
+`DHhC7TyyWNEfVW194PyjBoym3HkUgestjRzHLchFNKDU`, test USDC mint
+`3AkfU8qWzvr39SPoXR2ss3bfYxbao29fR1QVxwBTscUb`). It is a
 fixed-payout market, not insurance, and not a price guarantee.
 
 Program ID: `4M8pxdvdBuCFUhig7vmLSC28Nf4PHXuxoUWR9WtvhKBU`
@@ -270,12 +272,15 @@ claude mcp add floor -e FLOOR_DEMO=1 -e FLOOR_HOME=<folder> -- cmd /c npx -y -p 
 
 1. Copy `.env.example` to `.env`.
 2. Back up `keys/floor-keypair.json`. It is git-ignored and controls the program address.
-3. Fund a deployer. Program rent is about 3.8 SOL, plus fees and market accounts.
-4. `bash scripts/wsl.sh solana program deploy --url devnet --program-id keys/floor-keypair.json "$HOME/floor-target/deploy/floor.so"`
-   (from inside WSL, so `$HOME` resolves there).
-5. `npm run floor -- admin init-vault --mint <usdc mint> --cap 3000 --position-cap 100`
-6. Deposit with `npm run floor -- lp deposit --amount <usdc>`, set `VAULTS`, run
-   `npm run keeper`, `npm run index -- --watch` and `npm run web`.
+3. Fund a deployer (`keys/wallet.json`). Program rent is about 5 SOL, plus fees and market accounts.
+4. Devnet no longer accepts SBPF v0 programs, so build a v3 copy for deployment (tests keep using v0):
+   `wsl -e bash scripts/wsl.sh bash -c 'cargo-build-sbf --arch v3 --manifest-path programs/floor/Cargo.toml --sbf-out-dir $HOME/floor-target/deploy-v3'`
+   then, inside WSL:
+   `solana program deploy ~/floor-target/deploy-v3/floor.so --program-id keys/floor-keypair.json -k keys/wallet.json -u devnet`
+5. `npx tsx scripts/devnet-setup.ts` creates a test USDC mint, a vault funded with 20,000 of it, and
+   a ladder of markets with one expiry per day for the next week. It prints `VITE_VAULTS`.
+6. Set `VAULTS` and `VITE_VAULTS`, then run `npm run keeper` (resolves and reopens markets),
+   `npm run index -- --watch` and `npm run web`. On Vercel, set `VITE_CLUSTER`, `VITE_RPC_URL` and `VITE_VAULTS`.
 7. Before submission, revoke the upgrade authority or move it to a multisig:
    `solana program set-upgrade-authority <program id> --final`.
 
